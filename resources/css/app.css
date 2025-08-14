@@ -1,0 +1,163 @@
+@import 'tailwindcss';
+@import "intl-tel-input/build/css/intlTelInput.css";
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+@font-face {
+  font-family: 'Geometria';
+  src: url('/fonts/Geometria.woff2') format('woff2'),
+       url('/fonts/Geometria.woff') format('woff'),
+       url('/fonts/Geometria.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+/* === Base / layout === */
+:root{
+  --panel:#ECECEC;       
+  --border:#D1D5DB;       
+  --text:#111827;         
+  --muted:#6B7280;        
+  --primary:#2F2F39;       
+  --primary-text:#ffffff;
+  --outline:#C7CBD3;       
+  --radius:8px;
+  --gap:16px;
+}
+
+
+
+html,body{height:100%;}
+body.page-bg{
+  font-family: 'Geometria', sans-serif;
+   background: url('img/bg-form.jpg') no-repeat center center ;
+   backdrop-filter: blur(4px); /* размытие фона */
+  -webkit-backdrop-filter: blur(4px);
+  background-size: cover;
+}
+
+
+
+.overlay{
+  position:fixed; inset:0; display:flex; align-items:center; justify-content:center;
+  padding:24px;
+  background:rgba(0,0,0,.35);
+}
+.overlay--hidden{ display:none; }
+
+.modal{
+  width:min(720px, 100%);
+  background:var(--panel);
+  border:1px solid #E3E3E3;
+  box-shadow:0 20px 40px rgba(0,0,0,.2);
+  padding:28px;
+  position:relative;
+}
+
+.modal__title{
+  margin:0 0 18px;
+  font-size:48px; line-height:1.2; font-weight:400;
+}
+
+.modal__close{
+  position:absolute; top:10px; right:12px;
+  width:56px; height:56px; color:#111; font-size:42px;
+  line-height:54px; text-align:center; cursor:pointer; font-weight:300;
+}
+
+/* === Form grid like Figma === */
+.form-root{ display:grid; gap:var(--gap); }
+
+/* Скрываем заголовок/подсказку из Vue-компонента, если был */
+#contact-form-root h2, #contact-form-root .help:first-of-type{ display:none; }
+
+/* Поля */
+#contact-form-root label{ display:none; } /* в макете лейблы скрыты, остаётся placeholder */
+#contact-form-root input[type="text"],
+#contact-form-root input[type="email"],
+#contact-form-root input[type="tel"],
+#contact-form-root textarea{
+  width:100%; box-sizing:border-box;
+  height:48px; padding:12px 14px;
+  background:#FFFFFF; border:1px solid var(--border);
+  color:var(--text); outline:none;
+}
+#contact-form-root textarea{ height:110px; resize:vertical; }
+#contact-form-root input:focus,
+#contact-form-root textarea:focus{ border-color:#b9bec8; }
+
+
+#contact-form-root .row{
+  display: flex; flex-direction: column; gap: 12px;
+}
+#contact-form-root .row-1{ display:grid; gap:var(--gap); }
+
+.iti {
+    display: inline;
+}
+
+@media (max-width: 720px){
+  #contact-form-root .row{ grid-template-columns:1fr; }
+  .modal{ padding:20px; }
+  .modal__title{ font-size:28px; }
+
+  #contact-form-root .actions{
+  margin-top:4px; display:flex; gap:12px; align-items:center; justify-content:space-between; flex-direction: column; width: 100%;
+}
+  #contact-form-root .actions *, #contact-form-root button.btn{
+    width: 100%;
+  }
+}
+
+
+/* Ошибки */
+#contact-form-root .error{
+  color:#b91c1c; font-size:12px; margin-top:6px;
+}
+
+/* Кнопки */
+#contact-form-root .actions{
+  margin-top:4px; display:flex; gap:12px; align-items:center; justify-content:space-between;
+}
+#contact-form-root .btn{
+  width: 163px;
+height: 50px;
+color: #FFFFFF;
+opacity: 1;
+top: 482px;
+left: 846px;
+border-radius: 4px;
+padding-top: 8px;
+padding-right: 38px;
+padding-bottom: 8px;
+padding-left: 38px;
+gap: 10px;
+background-color: #2B2C38;
+}
+#contact-form-root .btn:disabled{ opacity:.6; cursor:not-allowed; }
+
+/* Главная (тёмная) кнопка "Надіслати" */
+#contact-form-root .btn-primary{
+  background:var(--primary); color:var(--primary-text);
+}
+
+/* Серая кнопка "Додати резюме" под чекбокс + иконка скрепки */
+.add-file-btn{
+  display:inline-flex; align-items:center; gap:10px; height:40px; padding:0 14px;
+  background:#fff; border:1px solid var(--outline); border-radius:10px; color:#111; cursor:pointer;
+}
+.add-file-btn svg{ width:18px; height:18px; }
+
+/* Сообщение об успехе */
+#contact-form-root .success{
+  background:#e7f7ee; border:1px solid #b7e2c9; color:#0f5132;
+  border-radius:10px; padding:10px 12px; margin-top:8px;
+}
