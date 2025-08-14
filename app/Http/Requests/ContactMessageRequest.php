@@ -16,9 +16,16 @@ class ContactMessageRequest extends FormRequest
             'phone'    => ['required','string','max:35'],
             'message'  => ['nullable','string','max:500'],
             'checkbox' => ['nullable','boolean'],
-            'file'     => ['required_if:checkbox,1','nullable','file','image','max:5120'], // 5MB
+            'file'     => [
+                'required_unless:checkbox,1',
+                'nullable',
+                'file',
+                'mimes:pdf,doc,docx',
+                'max:5120'
+            ],
         ];
     }
+
 
     public function messages(): array
     {
